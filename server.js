@@ -11,7 +11,9 @@ app.use(express.json());
 
 // Logger middleware: runs on every request
 app.use((req, res, next) => {
-  console.log(`${new Date().toISOString()} - ${req.method} ${req.url}`);    //Prints the information about the request to the console.
+  res.on("finish", () => {
+    console.log(`${new Date().toISOString()} - ${req.method} ${req.url} - ${res.statusCode}`);
+  });
   next();
 });
 
